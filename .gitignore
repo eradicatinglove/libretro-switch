@@ -1,0 +1,29 @@
+# build output
+build/
+build_switch2/
+*.nro
+*.nacp
+*.elf
+*.map
+*.nso
+*.pfs0
+*.lst
+
+# prebuilt core / helper archives (rebuild from source, see README)
+*.a
+
+# never commit games, BIOS or keys
+roms/
+*.zip
+*.7z
+*.bin
+*.cue
+*.chd
+*.srm
+*.keys
+
+# editor / OS junk
+.vscode/
+.DS_Store
+*~
+out/
