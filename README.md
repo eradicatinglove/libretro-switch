@@ -100,6 +100,7 @@ Games with no battery save (most arcade games, Super Mario Bros. 3) simply have 
 ## Arcade (FinalBurn Neo) notes
 
 - **Don't unzip arcade games.** Each `.zip` is the full romset, and FBNeo reads it directly.
+- **Vertical games are rotated automatically.** Upright arcade games like 1942 are turned the right way and shown at their original 3:4 shape, with black bars on the sides.
 - **BIOS and parent sets go in the same folder.** Neo Geo games need `neogeo.zip`. Clone sets need their parent zip too. BIOS zips appear in the game list; just don't launch them.
 - **The romset version must match the FBNeo version you built.** "Missing files" or "romset not found" almost always means the set is from a different FBNeo version. Use a set that matches a current FBNeo DAT.
 
@@ -107,7 +108,6 @@ Games with no battery save (most arcade games, Super Mario Bros. 3) simply have 
 
 ## Known limitations
 
-- **Vertical arcade games** (1942, many shooters) display sideways for now; rotation support isn't added yet.
 - **Console ROMs must be uncompressed.** Only the arcade core reads zips.
 - **Sega CD isn't supported.** Genesis Plus GX is built with CD/CHD support turned off; cartridge games only.
 - **One system per app,** by design. A Genesis build can't play SNES games.
