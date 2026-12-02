@@ -394,8 +394,12 @@ int main(int, char**){
     g_sram   = retro_get_memory_data(RETRO_MEMORY_SAVE_RAM);
     g_sramsz = retro_get_memory_size(RETRO_MEMORY_SAVE_RAM);
     mkdir("sdmc:/retro",0777); mkdir("sdmc:/retro/saves",0777);
-    { const char* sl=strrchr(rompath,'/'); const char* bn=sl?sl+1:rompath;
-      snprintf(g_srampath,sizeof g_srampath,"sdmc:/retro/saves/%s",bn);
+    { // one save folder per system (named after the ROM folder) so same-named games can't collide
+      const char* sys=strrchr(ROM_DIR,'/'); sys=sys?sys+1:"misc";
+      char savedir[256]; snprintf(savedir,sizeof savedir,"sdmc:/retro/saves/%s",sys);
+      mkdir(savedir,0777);
+      const char* sl=strrchr(rompath,'/'); const char* bn=sl?sl+1:rompath;
+      snprintf(g_srampath,sizeof g_srampath,"%s/%s",savedir,bn);
       char* dot=strrchr(g_srampath,'.'); if(dot) strcpy(dot,".srm"); else strcat(g_srampath,".srm"); }
     sramLoad();
 #endif
